@@ -4,7 +4,7 @@ Projeto Final de Desenvolvimento Web 2 (BSI). Aplicação para cadastrar departa
 cargos e colaboradores e controlar solicitações de férias.
 
 **Stack:** Django, Django REST Framework, django-filter, drf-spectacular, SQLite,
-gerenciado com `uv`. Frontend em Vue 3 (via CDN, sem etapa de build).
+gerenciado com `uv`. Interface gráfica simples.
 
 ---
 
