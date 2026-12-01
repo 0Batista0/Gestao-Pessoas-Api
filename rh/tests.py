@@ -141,3 +141,19 @@ class RHTests(APITestCase):
         self.assertEqual(self.client.get("/api/auth/me/").data["username"], "teste")
         self.assertEqual(self.client.post("/api/auth/logout/").status_code, 204)
         self.assertEqual(self.client.get("/api/auth/me/").status_code, 401)
+
+    def test_nome_de_cargo_curto(self):
+        r = self.client.post("/api/cargos/", {
+            "nome": "AB", "nivel": "PLENO",
+            "salario_minimo": "1000.00", "salario_maximo": "2000.00",
+        }, format="json")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("nome", r.data)
+
+    def test_sigla_com_simbolo(self):
+        r = self.client.post("/api/departamentos/", {
+            "nome": "Jurídico", "sigla": "J-R", "descricao": "",
+            "limite_ferias_simultaneas": 1,
+        }, format="json")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("sigla", r.data)
