@@ -87,7 +87,6 @@ uv run python manage.py runserver
 
 **Credenciais de teste** (públicas, só para demonstração local):
 usuário `rh_admin`, senha `rh-demo-2026`. Esse usuário também acessa o Admin.
-Não publique a aplicação com essa senha.
 
 **Banco:** os dados ficam em `db.sqlite3` e continuam lá após reiniciar o servidor.
 Para recomeçar, apague o arquivo e rode `migrate` e `seed` novamente. O `seed` não
