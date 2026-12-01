@@ -223,7 +223,7 @@ Vue.createApp({
       if (valor === true) return "Sim";
       if (valor === false) return "Não";
       if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor.split("-").reverse().join("/");
-      return valor ?? "—";
+      return valor === "" ? "—" : valor ?? "—";
     },
     novo() {
       this.editando = null;
