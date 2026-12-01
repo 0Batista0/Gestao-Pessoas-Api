@@ -219,7 +219,11 @@ Vue.createApp({
       }
       return this.listas[campo.opcoes].map((i) => ({ valor: i.id, texto: i.nome }));
     },
-    formatar(valor) {
+    formatar(valor, coluna = "") {
+      // Colunas de salário no formato brasileiro (ex.: 11.000,00).
+      if (coluna.startsWith("salario")) {
+        return Number(valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+      }
       if (valor === true) return "Sim";
       if (valor === false) return "Não";
       if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor.split("-").reverse().join("/");
