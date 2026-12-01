@@ -157,3 +157,10 @@ class RHTests(APITestCase):
         }, format="json")
         self.assertEqual(r.status_code, 400)
         self.assertIn("sigla", r.data)
+
+    def test_saldo_de_ferias(self):
+        self.pedir(self.ana, dias=10)
+        r = self.client.get(
+            f"/api/colaboradores/{self.ana.pk}/saldo-ferias/?ano={self.inicio.year}"
+        )
+        self.assertEqual(r.data["saldo_dias"], 20)
