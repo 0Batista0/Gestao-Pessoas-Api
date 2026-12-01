@@ -90,7 +90,9 @@
             </thead>
             <tbody>
               <tr v-for="item in itens" :key="item.id">
-                <td v-for="c in recurso.colunas" :key="c[0]">{{ formatar(item[c[0]]) }}</td>
+                <td v-for="c in recurso.colunas" :key="c[0]">
+                  <span :class="c[0] === 'status' ? 'status ' + item.status : null">{{ formatar(item[c[0]]) }}</span>
+                </td>
                 <td v-if="token" class="acoes">
                   <template v-if="aba === 'ferias'">
                     <button v-if="item.status === 'PENDENTE'" @click="acao(item, 'aprovar')">Aprovar</button>
