@@ -1,0 +1,19 @@
+meta {
+  name: 18 aprovar de novo
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base}}/ferias/{{ferias}}/aprovar/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 409
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 03 sem token
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base}}/colaboradores/
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

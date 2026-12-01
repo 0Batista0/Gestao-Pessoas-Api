@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão de Pessoas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <header>
+      <h1>Gestão de Pessoas</h1>
+      <form v-if="!token" class="linha" @submit.prevent="entrar">
+        <input v-model="login.username" placeholder="Usuário" aria-label="Usuário" required>
+        <input v-model="login.password" type="password" placeholder="Senha" aria-label="Senha" required>
+        <button class="principal">Entrar</button>
+      </form>
+      <div v-else class="linha">
+        <span>Conectado como <strong>{{ usuario }}</strong></span>
+        <button @click="sair">Sair</button>
+      </div>
+    </header>
+
+    <nav>
+      <button v-for="(r, chave) in recursos" :key="chave"
+              :class="{ ativo: aba === chave }" @click="abrir(chave)">{{ r.titulo }}</button>
+      <a href="/api/docs/" target="_blank">Swagger</a>
+    </nav>
+
+    <main>
+      <p v-if="sucesso" class="aviso ok" role="status">{{ sucesso }}</p>
+      <ul v-if="erros.length" class="aviso erro" role="alert">
+        <li v-for="e in erros" :key="e">{{ e }}</li>
+      </ul>
+
+      <p v-if="recurso.protegido && !token">Entre com seu usuário para ver {{ recurso.titulo.toLowerCase() }}.</p>
+
+      <template v-else>
+        <form class="linha filtros" @submit.prevent="buscar">
+          <input v-model="consulta.search" placeholder="Buscar..." aria-label="Busca textual">
+          <label v-for="f in recurso.filtros" :key="f.nome">{{ f.rotulo }}
+            <select v-if="f.opcoes" v-model="consulta[f.nome]">
+              <option value="">Todos</option>
+              <option v-for="o in opcoesDe(f)" :key="o.valor" :value="o.valor">{{ o.texto }}</option>
+            </select>
+            <input v-else v-model="consulta[f.nome]" :type="f.tipo">
+          </label>
+          <label>Ordenar por
+            <select v-model="consulta.ordering">
+              <option v-for="o in recurso.ordens" :key="o[0]" :value="o[0]">{{ o[1] }}</option>
+            </select>
+          </label>
+          <label>Por página
+            <select v-model="consulta.page_size">
+              <option>5</option><option>10</option><option>20</option>
+            </select>
+          </label>
+          <button class="principal">Consultar</button>
+          <button type="button" @click="abrir(aba)">Limpar</button>
+        </form>
+
+        <button v-if="token && !form" class="principal" @click="novo">+ Novo registro</button>
+
+        <form v-if="form" class="cartao" @submit.prevent="salvar">
+          <h2>{{ editando ? 'Editar registro #' + editando : 'Novo registro' }}</h2>
+          <div class="grade">
+            <label v-for="c in recurso.campos" :key="c.nome">{{ c.rotulo }}
+              <select v-if="c.opcoes" v-model="form[c.nome]" required>
+                <option v-for="o in opcoesDe(c)" :key="o.valor" :value="o.valor">{{ o.texto }}</option>
+              </select>
+              <input v-else-if="c.tipo === 'checkbox'" type="checkbox" v-model="form[c.nome]">
+              <input v-else v-model="form[c.nome]" :type="c.tipo || 'text'" :step="c.passo">
+            </label>
+          </div>
+          <div class="linha">
+            <button class="principal">Salvar</button>
+            <button type="button" @click="form = null">Fechar</button>
+          </div>
+        </form>
+
+        <div class="tabela">
+          <table>
+            <thead>
+              <tr>
+                <th v-for="c in recurso.colunas" :key="c[0]">{{ c[1] }}</th>
+                <th v-if="token">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="item in itens" :key="item.id">
+                <td v-for="c in recurso.colunas" :key="c[0]">{{ formatar(item[c[0]]) }}</td>
+                <td v-if="token" class="acoes">
+                  <template v-if="aba === 'ferias'">
+                    <button v-if="item.status === 'PENDENTE'" @click="acao(item, 'aprovar')">Aprovar</button>
+                    <button v-if="item.status === 'PENDENTE'" @click="acao(item, 'rejeitar')">Rejeitar</button>
+                    <button v-if="['PENDENTE', 'APROVADA'].includes(item.status)" @click="acao(item, 'cancelar')">Cancelar</button>
+                  </template>
+                  <button v-if="aba === 'colaboradores'" @click="saldo(item)">Saldo</button>
+                  <button v-if="aba !== 'ferias' || item.status === 'PENDENTE'" @click="editar(item)">Editar</button>
+                  <button v-if="item.status !== 'APROVADA'" class="perigo" @click="excluir(item)">Excluir</button>
+                </td>
+              </tr>
+              <tr v-if="!itens.length">
+                <td :colspan="recurso.colunas.length + 1">Nenhum registro encontrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="linha paginacao">
+          <button :disabled="pagina <= 1" @click="irPara(pagina - 1)">Anterior</button>
+          <span>Página {{ pagina }} de {{ totalPaginas || 1 }}</span>
+          <button :disabled="pagina >= totalPaginas" @click="irPara(pagina + 1)">Próxima</button>
+        </div>
+      </template>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

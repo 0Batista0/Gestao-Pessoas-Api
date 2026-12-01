@@ -1,0 +1,19 @@
+meta {
+  name: 05 detalhar colaborador
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base}}/colaboradores/1/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

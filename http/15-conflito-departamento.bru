@@ -1,0 +1,19 @@
+meta {
+  name: 15 conflito departamento
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base}}/ferias/2/aprovar/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,31 @@
+:root { --azul: #1f5aa6; --borda: #d5dbe3; --fundo: #f4f6f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: #1c2430; }
+[v-cloak] { display: none; }
+header, nav, main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 16px; border-bottom: 2px solid var(--borda); padding-bottom: 8px; }
+nav a { margin-left: auto; color: var(--azul); }
+main { padding-top: 16px; padding-bottom: 40px; }
+input, select, button { font: inherit; padding: 6px 10px; border: 1px solid var(--borda); border-radius: 6px; background: #fff; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.principal, nav button.ativo { background: var(--azul); border-color: var(--azul); color: #fff; }
+button.perigo { color: #a32020; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; }
+.linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.filtros { margin-bottom: 16px; }
+.cartao { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+input[type="checkbox"] { align-self: flex-start; width: 20px; height: 20px; }
+.tabela { overflow-x: auto; margin-top: 12px; background: #fff; border: 1px solid var(--borda); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borda); }
+.acoes { white-space: nowrap; }
+.acoes button { font-size: .8rem; padding: 3px 8px; margin-right: 4px; }
+.paginacao { margin-top: 12px; align-items: center; }
+.aviso { padding: 10px 14px; border-radius: 6px; list-style: none; }
+.ok { background: #e3f4e6; color: #1d5e2b; }
+.erro { background: #fde8e8; color: #8c1c1c; }

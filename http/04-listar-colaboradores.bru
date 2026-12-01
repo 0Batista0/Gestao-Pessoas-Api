@@ -1,0 +1,19 @@
+meta {
+  name: 04 listar colaboradores
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base}}/colaboradores/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 11 excluir colaborador
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{base}}/colaboradores/{{colab}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 204
+}

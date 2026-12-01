@@ -1,0 +1,26 @@
+meta {
+  name: 01 login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base}}/auth/login/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "rh_admin",
+    "password": "rh-demo-2026"
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.token);
+}
+
+assert {
+  res.status: eq 200
+}
