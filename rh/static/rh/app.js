@@ -250,7 +250,8 @@ Vue.createApp({
       });
     },
     excluir(item) {
-      if (!confirm("Excluir este registro?")) return;
+      const nome = item.nome || item.colaborador_nome;
+      if (!confirm(`Excluir o registro de "${nome}"?`)) return;
       return this.tentar(async () => {
         await this.api(`${this.aba}/${item.id}/`, "DELETE");
         await this.carregarListas();
