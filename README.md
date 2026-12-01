@@ -255,9 +255,9 @@ Com o banco recém-populado em 2026 (as férias de demonstração são do ano se
 | Colaborador 1 com salário `99999` | 400, fora da faixa do cargo |
 | `DELETE /api/departamentos/1/` | 409, há colaboradores |
 
-### Coleção Bruno
+### Coleção ThunderClient
 
-A pasta `http/` contém 22 requisições com verificações do status esperado. No Bruno,
+A pasta `http/` contém 22 requisições com verificações do status esperado. No ThunderClient, ou Bruno,
 abra a pasta, escolha o ambiente **local** e execute em ordem (a primeira faz o login).
 Rode a coleção inteira sobre um **banco recém-populado**, pois ela altera os dados.
 
