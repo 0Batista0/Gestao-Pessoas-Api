@@ -26,6 +26,10 @@ class DepartamentoSerializer(serializers.ModelSerializer):
         return value
 
     def validate_sigla(self, value):
+        if not value.isalnum():
+            raise serializers.ValidationError(
+                "A sigla deve conter apenas letras e números."
+            )
         return value.upper()
 
     def validate_limite_ferias_simultaneas(self, value):
