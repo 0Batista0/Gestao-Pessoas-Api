@@ -98,7 +98,7 @@ class SolicitacaoFeriasViewSet(ModelViewSet):
     serializer_class = SolicitacaoFeriasSerializer
     permission_classes = (IsAuthenticated,)
     filterset_class = SolicitacaoFeriasFilter
-    search_fields = ("colaborador__nome", "observacao")
+    search_fields = ("colaborador__nome", "colaborador__email", "observacao")
     ordering_fields = ("id", "data_inicio", "data_fim", "criado_em", "status")
 
     def update(self, request, *args, **kwargs):

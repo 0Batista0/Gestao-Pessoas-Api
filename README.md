@@ -219,7 +219,7 @@ Erros:
 | departamentos | `sigla` | nome, sigla, descrição | `id`, `nome`, `sigla`, `limite_ferias_simultaneas` |
 | cargos | `nivel`, `salario_a_partir_de` (piso ≥), `salario_ate` (teto ≤) | nome | `id`, `nome`, `nivel`, `salario_minimo`, `salario_maximo` |
 | colaboradores | `departamento`, `cargo`, `ativo`, `salario_minimo`, `salario_maximo`, `admitido_de`, `admitido_ate`, `carga_horaria_semanal` | nome, e-mail, cargo, departamento | `id`, `nome`, `salario`, `data_admissao` |
-| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate`, `fim_ate` | nome do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
+| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate`, `fim_ate` | nome e e-mail do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
 
 - `ordering=-salario` ordena de forma decrescente. Campo fora da lista é ignorado.
 - A busca é parcial e não diferencia maiúsculas. No SQLite, isso não vale para letras
