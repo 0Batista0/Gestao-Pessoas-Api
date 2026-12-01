@@ -47,7 +47,7 @@ class DepartamentoViewSet(ProtegidoMixin, ModelViewSet):
     permission_classes = (IsAuthenticatedOrReadOnly,)  # leitura é pública
     filterset_class = DepartamentoFilter
     search_fields = ("nome", "sigla", "descricao")
-    ordering_fields = ("id", "nome", "sigla")
+    ordering_fields = ("id", "nome", "sigla", "limite_ferias_simultaneas")
 
 
 class CargoViewSet(ProtegidoMixin, ModelViewSet):
