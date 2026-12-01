@@ -28,7 +28,7 @@ class ColaboradorFilter(filters.FilterSet):
 
     class Meta:
         model = Colaborador
-        fields = ("departamento", "cargo", "ativo")
+        fields = ("departamento", "cargo", "ativo", "carga_horaria_semanal")
 
 
 class SolicitacaoFeriasFilter(filters.FilterSet):
