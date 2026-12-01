@@ -12,6 +12,7 @@ class DepartamentoAdmin(admin.ModelAdmin):
 @admin.register(Cargo)
 class CargoAdmin(admin.ModelAdmin):
     list_display = ("id", "nome", "nivel", "salario_minimo", "salario_maximo")
+    list_filter = ("nivel",)
     search_fields = ("nome",)
 
 
@@ -28,6 +29,8 @@ class ColaboradorAdmin(admin.ModelAdmin):
 class SolicitacaoFeriasAdmin(admin.ModelAdmin):
     list_display = ("id", "colaborador", "data_inicio", "data_fim", "status")
     list_filter = ("status",)
+    search_fields = ("colaborador__nome",)
+    date_hierarchy = "data_inicio"
 
     def has_add_permission(self, request):
         return False
