@@ -80,7 +80,7 @@ uv run python manage.py runserver
 
 | Endereço | O que é |
 |---|---|
-| http://127.0.0.1:8000/ | Frontend (precisa de internet para baixar o Vue) |
+| http://127.0.0.1:8000/ | Frontend |
 | http://127.0.0.1:8000/api/docs/ | Swagger |
 | http://127.0.0.1:8000/api/redoc/ | Redoc |
 | http://127.0.0.1:8000/admin/ | Django Admin |
