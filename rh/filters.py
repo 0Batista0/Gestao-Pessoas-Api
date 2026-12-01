@@ -35,6 +35,7 @@ class SolicitacaoFeriasFilter(filters.FilterSet):
     departamento = filters.NumberFilter(field_name="colaborador__departamento")
     inicio_de = filters.DateFilter(field_name="data_inicio", lookup_expr="gte")
     inicio_ate = filters.DateFilter(field_name="data_inicio", lookup_expr="lte")
+    fim_ate = filters.DateFilter(field_name="data_fim", lookup_expr="lte")
 
     class Meta:
         model = SolicitacaoFerias
