@@ -1,0 +1,26 @@
+diff --git a/README.md b/README.md
+index c8a94ee..6c9f913 100644
+--- a/README.md
++++ b/README.md
+@@ -219,7 +219,7 @@ Erros:
+ | departamentos | `sigla` | nome, sigla, descrição | `id`, `nome`, `sigla`, `limite_ferias_simultaneas` |
+ | cargos | `nivel`, `salario_a_partir_de` (piso ≥), `salario_ate` (teto ≤) | nome | `id`, `nome`, `nivel`, `salario_minimo`, `salario_maximo` |
+ | colaboradores | `departamento`, `cargo`, `ativo`, `salario_minimo`, `salario_maximo`, `admitido_de`, `admitido_ate`, `carga_horaria_semanal` | nome, e-mail, cargo, departamento | `id`, `nome`, `salario`, `data_admissao` |
+-| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate`, `fim_ate` | nome do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
++| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate`, `fim_ate` | nome e e-mail do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
+ 
+ - `ordering=-salario` ordena de forma decrescente. Campo fora da lista é ignorado.
+ - A busca é parcial e não diferencia maiúsculas. No SQLite, isso não vale para letras
+diff --git a/rh/views.py b/rh/views.py
+index 02cc444..4ae7655 100644
+--- a/rh/views.py
++++ b/rh/views.py
+@@ -98,7 +98,7 @@ class SolicitacaoFeriasViewSet(ModelViewSet):
+     serializer_class = SolicitacaoFeriasSerializer
+     permission_classes = (IsAuthenticated,)
+     filterset_class = SolicitacaoFeriasFilter
+-    search_fields = ("colaborador__nome", "observacao")
++    search_fields = ("colaborador__nome", "colaborador__email", "observacao")
+     ordering_fields = ("id", "data_inicio", "data_fim", "criado_em", "status")
+ 
+     def update(self, request, *args, **kwargs):

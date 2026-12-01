@@ -1,0 +1,30 @@
+diff --git a/rh/static/rh/app.js b/rh/static/rh/app.js
+index ea3a435..fa91189 100644
+--- a/rh/static/rh/app.js
++++ b/rh/static/rh/app.js
+@@ -219,7 +219,11 @@ Vue.createApp({
+       }
+       return this.listas[campo.opcoes].map((i) => ({ valor: i.id, texto: i.nome }));
+     },
+-    formatar(valor) {
++    formatar(valor, coluna = "") {
++      // Colunas de salário no formato brasileiro (ex.: 11.000,00).
++      if (coluna.startsWith("salario")) {
++        return Number(valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
++      }
+       if (valor === true) return "Sim";
+       if (valor === false) return "Não";
+       if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor.split("-").reverse().join("/");
+diff --git a/rh/static/rh/index.html b/rh/static/rh/index.html
+index d798272..22b68af 100644
+--- a/rh/static/rh/index.html
++++ b/rh/static/rh/index.html
+@@ -91,7 +91,7 @@
+             <tbody>
+               <tr v-for="item in itens" :key="item.id">
+                 <td v-for="c in recurso.colunas" :key="c[0]">
+-                  <span :class="c[0] === 'status' ? 'status ' + item.status : null">{{ formatar(item[c[0]]) }}</span>
++                  <span :class="c[0] === 'status' ? 'status ' + item.status : null">{{ formatar(item[c[0]], c[0]) }}</span>
+                 </td>
+                 <td v-if="token" class="acoes">
+                   <template v-if="aba === 'ferias'">

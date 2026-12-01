@@ -1,0 +1,30 @@
+diff --git a/README.md b/README.md
+index 6c9f913..7c0e65d 100644
+--- a/README.md
++++ b/README.md
+@@ -47,6 +47,7 @@ Cadastro:
+ 
+ - O salário do colaborador precisa estar na faixa do cargo, e a faixa não pode ser
+   alterada deixando alguém de fora.
++- O nome do cargo precisa de pelo menos 3 caracteres.
+ - Carga horária de 1 a 44 horas semanais; admissão não pode ser futura.
+ 
+ ### Ciclo de uma solicitação
+diff --git a/rh/serializers.py b/rh/serializers.py
+index 6641518..afd1fa0 100644
+--- a/rh/serializers.py
++++ b/rh/serializers.py
+@@ -52,6 +52,13 @@ class CargoSerializer(serializers.ModelSerializer):
+         model = Cargo
+         fields = ("id", "nome", "nivel", "salario_minimo", "salario_maximo")
+ 
++    def validate_nome(self, value):
++        if len(value) < 3:
++            raise serializers.ValidationError(
++                "O nome do cargo deve possuir pelo menos 3 caracteres."
++            )
++        return value
++
+     def validate_salario_minimo(self, value):
+         if value <= Decimal("0"):
+             raise serializers.ValidationError("O salário deve ser maior que zero.")

@@ -1,0 +1,13 @@
+diff --git a/rh/static/rh/app.js b/rh/static/rh/app.js
+index 72c92be..ea3a435 100644
+--- a/rh/static/rh/app.js
++++ b/rh/static/rh/app.js
+@@ -223,7 +223,7 @@ Vue.createApp({
+       if (valor === true) return "Sim";
+       if (valor === false) return "Não";
+       if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor.split("-").reverse().join("/");
+-      return valor ?? "—";
++      return valor === "" ? "—" : valor ?? "—";
+     },
+     novo() {
+       this.editando = null;

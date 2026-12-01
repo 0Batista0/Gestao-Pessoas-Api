@@ -1,0 +1,25 @@
+diff --git a/README.md b/README.md
+index 0699f3c..c8a94ee 100644
+--- a/README.md
++++ b/README.md
+@@ -219,7 +219,7 @@ Erros:
+ | departamentos | `sigla` | nome, sigla, descrição | `id`, `nome`, `sigla`, `limite_ferias_simultaneas` |
+ | cargos | `nivel`, `salario_a_partir_de` (piso ≥), `salario_ate` (teto ≤) | nome | `id`, `nome`, `nivel`, `salario_minimo`, `salario_maximo` |
+ | colaboradores | `departamento`, `cargo`, `ativo`, `salario_minimo`, `salario_maximo`, `admitido_de`, `admitido_ate`, `carga_horaria_semanal` | nome, e-mail, cargo, departamento | `id`, `nome`, `salario`, `data_admissao` |
+-| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate` | nome do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
++| ferias | `colaborador`, `status`, `departamento`, `inicio_de`, `inicio_ate`, `fim_ate` | nome do colaborador, observação | `id`, `data_inicio`, `data_fim`, `criado_em`, `status` |
+ 
+ - `ordering=-salario` ordena de forma decrescente. Campo fora da lista é ignorado.
+ - A busca é parcial e não diferencia maiúsculas. No SQLite, isso não vale para letras
+diff --git a/rh/filters.py b/rh/filters.py
+index 55cd3c0..79e0dcc 100644
+--- a/rh/filters.py
++++ b/rh/filters.py
+@@ -35,6 +35,7 @@ class SolicitacaoFeriasFilter(filters.FilterSet):
+     departamento = filters.NumberFilter(field_name="colaborador__departamento")
+     inicio_de = filters.DateFilter(field_name="data_inicio", lookup_expr="gte")
+     inicio_ate = filters.DateFilter(field_name="data_inicio", lookup_expr="lte")
++    fim_ate = filters.DateFilter(field_name="data_fim", lookup_expr="lte")
+ 
+     class Meta:
+         model = SolicitacaoFerias

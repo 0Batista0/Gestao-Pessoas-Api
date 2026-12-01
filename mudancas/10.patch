@@ -1,0 +1,15 @@
+diff --git a/rh/tests.py b/rh/tests.py
+index 6d99d65..32c8a2c 100644
+--- a/rh/tests.py
++++ b/rh/tests.py
+@@ -157,3 +157,10 @@ class RHTests(APITestCase):
+         }, format="json")
+         self.assertEqual(r.status_code, 400)
+         self.assertIn("sigla", r.data)
++
++    def test_saldo_de_ferias(self):
++        self.pedir(self.ana, dias=10)
++        r = self.client.get(
++            f"/api/colaboradores/{self.ana.pk}/saldo-ferias/?ano={self.inicio.year}"
++        )
++        self.assertEqual(r.data["saldo_dias"], 20)

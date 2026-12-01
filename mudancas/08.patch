@@ -1,0 +1,27 @@
+diff --git a/README.md b/README.md
+index 7c0e65d..db05d7f 100644
+--- a/README.md
++++ b/README.md
+@@ -48,6 +48,7 @@ Cadastro:
+ - O salário do colaborador precisa estar na faixa do cargo, e a faixa não pode ser
+   alterada deixando alguém de fora.
+ - O nome do cargo precisa de pelo menos 3 caracteres.
++- A sigla do departamento aceita apenas letras e números.
+ - Carga horária de 1 a 44 horas semanais; admissão não pode ser futura.
+ 
+ ### Ciclo de uma solicitação
+diff --git a/rh/serializers.py b/rh/serializers.py
+index afd1fa0..c1fd071 100644
+--- a/rh/serializers.py
++++ b/rh/serializers.py
+@@ -26,6 +26,10 @@ class DepartamentoSerializer(serializers.ModelSerializer):
+         return value
+ 
+     def validate_sigla(self, value):
++        if not value.isalnum():
++            raise serializers.ValidationError(
++                "A sigla deve conter apenas letras e números."
++            )
+         return value.upper()
+ 
+     def validate_limite_ferias_simultaneas(self, value):
