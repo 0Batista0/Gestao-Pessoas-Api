@@ -280,7 +280,7 @@ rh-pessoas/
 │   ├── migrations/
 │   ├── management/commands/seed.py
 │   └── static/rh/          # frontend: index.html, app.js, style.css
-├── http/                   # coleção Bruno
+├── http/                   # coleção ThunderClient
 ├── manage.py
 ├── pyproject.toml
 └── uv.lock
