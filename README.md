@@ -47,6 +47,7 @@ Cadastro:
 
 - O salário do colaborador precisa estar na faixa do cargo, e a faixa não pode ser
   alterada deixando alguém de fora.
+- O nome do cargo precisa de pelo menos 3 caracteres.
 - Carga horária de 1 a 44 horas semanais; admissão não pode ser futura.
 
 ### Ciclo de uma solicitação

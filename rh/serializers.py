@@ -52,6 +52,13 @@ class CargoSerializer(serializers.ModelSerializer):
         model = Cargo
         fields = ("id", "nome", "nivel", "salario_minimo", "salario_maximo")
 
+    def validate_nome(self, value):
+        if len(value) < 3:
+            raise serializers.ValidationError(
+                "O nome do cargo deve possuir pelo menos 3 caracteres."
+            )
+        return value
+
     def validate_salario_minimo(self, value):
         if value <= Decimal("0"):
             raise serializers.ValidationError("O salário deve ser maior que zero.")
