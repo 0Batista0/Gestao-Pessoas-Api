@@ -26,6 +26,7 @@
       <button v-for="(r, chave) in recursos" :key="chave"
               :class="{ ativo: aba === chave }" @click="abrir(chave)">{{ r.titulo }}</button>
       <a href="/api/docs/" target="_blank">Swagger</a>
+      <a class="secundario" href="/api/redoc/" target="_blank">Redoc</a>
     </nav>
 
     <main>
