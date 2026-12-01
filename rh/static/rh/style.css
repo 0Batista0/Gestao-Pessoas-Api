@@ -30,3 +30,4 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bor
 .aviso { padding: 10px 14px; border-radius: 6px; list-style: none; }
 .ok { background: #e3f4e6; color: #1d5e2b; }
 .erro { background: #fde8e8; color: #8c1c1c; }
+tbody tr:hover { background: #eef3fa; }
