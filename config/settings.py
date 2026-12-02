@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -28,6 +30,19 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-somente-para-d
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+
+# Na Vercel, aceita os domínios *.vercel.app sem precisar listá-los à mão.
+if os.environ.get("VERCEL"):
+    ALLOWED_HOSTS += [".vercel.app"]
+
+# Necessário para login no Admin atrás de HTTPS (ex.: https://meu-app.vercel.app).
+CSRF_TRUSTED_ORIGINS = [
+    o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o
+]
+if os.environ.get("VERCEL_URL"):
+    CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['VERCEL_URL']}")
+if os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"):
+    CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['VERCEL_PROJECT_PRODUCTION_URL']}")
 
 
 # Application definition
@@ -80,11 +95,13 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# Local: SQLite. Publicação: defina DATABASE_URL (ex.: Postgres do Neon/Supabase),
+# pois o disco da Vercel é somente leitura e não guarda o db.sqlite3.
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=0,
+    )
 }
 
 

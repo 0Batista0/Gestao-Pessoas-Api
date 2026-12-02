@@ -3,8 +3,20 @@
 Projeto Final de Desenvolvimento Web 2 (BSI). Aplicação para cadastrar departamentos,
 cargos e colaboradores e controlar solicitações de férias.
 
-**Stack:** Django, Django REST Framework, django-filter, drf-spectacular, SQLite,
-gerenciado com `uv`. Interface gráfica simples.
+🔗 **Aplicação publicada:** https://gestao-pessoas-api-two.vercel.app/
+
+| Link | O que é |
+|---|---|
+| [Aplicação (frontend)](https://gestao-pessoas-api-two.vercel.app/) | Interface para usar o sistema |
+| [Swagger](https://gestao-pessoas-api-two.vercel.app/api/docs/) | Documentação interativa da API |
+| [Redoc](https://gestao-pessoas-api-two.vercel.app/api/redoc/) | Documentação da API em leitura |
+
+Para entrar, use o usuário de demonstração da [seção 2](#2-instalação-e-execução).
+
+**Stack:** Django, Django REST Framework, django-filter, drf-spectacular, SQLite (local)
+ou PostgreSQL (produção, via [Neon](https://neon.tech)), gerenciado com `uv`.
+Interface gráfica simples. Publicado na [Vercel](https://vercel.com); passo a passo na
+[seção 9](#9-publicação-vercel--neon).
 
 ---
 
@@ -88,9 +100,11 @@ uv run python manage.py runserver
 **Credenciais de teste** (públicas, só para demonstração local):
 usuário `rh_admin`, senha `rh-demo-2026`. Esse usuário também acessa o Admin.
 
-**Banco:** os dados ficam em `db.sqlite3` e continuam lá após reiniciar o servidor.
-Para recomeçar, apague o arquivo e rode `migrate` e `seed` novamente. O `seed` não
-altera um banco que já tem departamentos.
+**Banco:** localmente os dados ficam em `db.sqlite3` e continuam lá após reiniciar o
+servidor. Para recomeçar, apague o arquivo e rode `migrate` e `seed` novamente. O `seed`
+não altera um banco que já tem departamentos. Se a variável de ambiente `DATABASE_URL`
+estiver definida, o projeto usa esse banco (PostgreSQL) em vez do SQLite; é assim que
+funciona em produção ([seção 9](#9-publicação-vercel--neon)).
 
 **Testes:** `uv run python manage.py test rh`
 
@@ -294,7 +308,65 @@ rh-pessoas/
 - Mudar o departamento de alguém não revalida férias já aprovadas.
 - Não há tratamento de aprovações simultâneas (dois usuários no mesmo instante).
 - Os campos de seleção do frontend carregam até 100 opções.
-- A aplicação **não está publicada**. `settings.py` lê `DJANGO_SECRET_KEY`,
-  `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS` do ambiente; para publicar, defina-os
-  (com `DJANGO_DEBUG=0`), rode `collectstatic` e configure o servidor da plataforma
-  para entregar os arquivos estáticos.
+- O usuário de demonstração (`rh_admin`) tem senha pública e o `seed` roda a cada build
+  na Vercel. Para uso além de demonstração, troque a senha ou remova o `seed` do build.
+
+---
+
+## 9. Publicação (Vercel + Neon)
+
+A aplicação está publicada em https://gestao-pessoas-api-two.vercel.app/ . O Django
+serve a API e o frontend juntos, então não há um back-end separado para hospedar. O que
+precisa ser externo é o **banco**: o disco da Vercel é somente leitura e não guarda o
+`db.sqlite3`.
+
+### Variáveis de ambiente
+
+| Nome | Para quê |
+|---|---|
+| `DATABASE_URL` | String de conexão do PostgreSQL (Neon). Sem ela, usa SQLite local. |
+| `DJANGO_SECRET_KEY` | Chave secreta do Django (gere uma aleatória). |
+| `DJANGO_DEBUG` | `0` em produção. O padrão é `1`. |
+| `DJANGO_ALLOWED_HOSTS` | Opcional. Na Vercel, `*.vercel.app` já é aceito automaticamente. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Opcional. Para um domínio próprio, em HTTPS, separado por vírgulas. |
+
+Para gerar a chave:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+### Passo a passo
+
+1. **Banco no Neon.** Crie um projeto em [neon.tech](https://neon.tech) (plano gratuito),
+   clique em **Connect** e copie a string de conexão
+   (`postgresql://USUARIO:SENHA@...neon.tech/neondb?sslmode=require`). Ela contém a
+   senha do banco: não a coloque no repositório.
+2. **Importe o repositório** em [vercel.com/new](https://vercel.com/new). O projeto é
+   reconhecido como Django.
+3. **Variáveis.** Antes de clicar em *Deploy*, cadastre `DATABASE_URL`,
+   `DJANGO_SECRET_KEY` e `DJANGO_DEBUG=0`, marcadas para **Production**. Variável criada
+   depois do primeiro deploy só vale após um **Redeploy**.
+4. **Deploy.** O comando de build (`vercel.json`) executa `collectstatic`, `migrate`
+   (cria as tabelas no Neon) e `seed` (dados de demonstração):
+
+   ```json
+   {
+     "buildCommand": "python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed"
+   }
+   ```
+5. **Conferir.** `/` abre o frontend, `/api/docs/` abre o Swagger, e
+   `GET /api/colaboradores/` sem token retorna `401`.
+
+### Problemas comuns
+
+| Sintoma | Causa |
+|---|---|
+| `400 Bad Request` / `DisallowedHost` em todas as rotas | O domínio não está em `ALLOWED_HOSTS` |
+| Página de erro amarela com `DEBUG = True` | Falta a variável `DJANGO_DEBUG=0` |
+| `404` em todas as rotas, mas `/static/` funciona | Um `rewrites` no `vercel.json` altera o caminho visto pelo Django; não use |
+| Erro de banco ou tabelas inexistentes | Falta `DATABASE_URL` ou o `migrate` não rodou no build |
+| Build falha ao instalar dependências | `requirements.txt` salvo em UTF-16 (PowerShell); regenere com `uv export --no-hashes --no-dev --no-emit-project -o requirements.txt` |
+
+> Depois de testar, gere uma nova senha do banco no Neon e uma nova `DJANGO_SECRET_KEY`
+> se as credenciais tiverem sido compartilhadas.
